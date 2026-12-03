@@ -71,7 +71,6 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .env.read .scroll{ overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
 .env{ transition:transform 1.5s var(--ease-io); }
 .env.read .pocket, .env.read .pgrain, .env.read .flapshade{ pointer-events:none; }
-.env.read .flap{ opacity:0; transition:transform 1.3s var(--ease-io), opacity .6s ease; }
 .env.read .flapshade{ opacity:0; }
 .scroll > #orn1 ~ *{ transition:opacity .9s ease; }
 .env:not(.scrolled) .scroll > #orn1 ~ *{ opacity:0; }
@@ -159,7 +158,8 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
   clip-path:polygon(0 0,100% 0,100% 2%,55% 95%,50% 100%,45% 95%,0 2%); }
 .flap .fo{ background:url(img/env-flap.jpg) center/cover; }
 .flap .fo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.12)); }
-.flap .fi{ transform:rotateX(180deg); background:url(img/env-inside.jpg) center/cover; }
+.flap .fi{ transform:rotateX(180deg); background:url(img/env-inside.jpg) center/cover;
+  clip-path:polygon(0 100%,100% 100%,100% 98%,55% 5%,50% 0,45% 5%,0 98%); }  /* seen from behind once lifted: the point faces up */
 .flapshade{ position:absolute; left:0; right:0; top:0; height:60%; z-index:3; pointer-events:none;
   background:linear-gradient(180deg, rgba(120,50,25,.14), transparent 70%);
   clip-path:polygon(0 0,100% 0,100% 6%,50% 100%,0 6%); transition:opacity .6s ease; }
