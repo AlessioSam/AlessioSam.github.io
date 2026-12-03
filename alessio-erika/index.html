@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ebe1d3">
+<meta name="theme-color" content="#efe2d4">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="icona.png">
 
@@ -29,7 +29,7 @@
    COLOUR and TYPE: bordeaux, ivory cotton paper, old gold; Pinyon Script names, Cormorant Garamond text.
    LAYOUT: envelope alone on screen; then two printed cards on the table, one under the other. */
 :root{
-  --ink:#5b1426; --gold:#a8803a; --paper:#fffaf3; --linen:#ebe1d3;
+  --ink:#7a3221; --sage:#6f7d52; --salmon:#f2a285; --gold:#a8803a; --paper:#fffaf3; --linen:#efe2d4;
   --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
   --script:"Pinyon Script", "Snell Roundhand", cursive;
   --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
@@ -46,7 +46,7 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 /* ================= TABLE + ENVELOPE ================= */
 .table{ position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center;
   padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
-  background:var(--grain), radial-gradient(120% 90% at 50% 35%, #f3ebdf 0%, #e4d7c6 70%, #d6c6b2 100%);
+  background:var(--grain), radial-gradient(120% 90% at 50% 35%, #f8efe5 0%, #eddccb 70%, #e1cbb4 100%);
   transition:opacity 1.3s ease; }
 .table.reading .kicker, .table.reading .hint{ opacity:0; }
 .kicker{ margin:0 0 clamp(120px,26vh,220px); font-family:var(--script); font-size:clamp(34px,9vw,46px); color:var(--ink); transition:opacity .8s ease; }
@@ -57,7 +57,7 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .env::before{ content:""; position:absolute; inset:1% 1% 0; border-radius:3px; z-index:0;
   box-shadow:0 22px 36px -10px rgba(70,35,25,.45), 0 3px 6px rgba(70,35,25,.22); }
 .back{ position:absolute; inset:.6%; z-index:1; border-radius:2px;
-  background:var(--grain), linear-gradient(180deg,#2c0812,#47101f); }
+  background:var(--grain), linear-gradient(180deg,#e38c70,#f2a889); }
 .letter{ position:absolute; left:5%; right:5%; top:4%; height:93%; z-index:2;
   background:var(--grain), var(--paper); border-radius:1px; overflow:hidden;
   box-shadow:0 0 0 1px rgba(168,128,58,.25) inset, 0 6px 14px rgba(40,10,10,.25);
@@ -74,15 +74,15 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .paint{ width:100%; mix-blend-mode:multiply; }
 .lead{ font-style:italic; font-size:20px; line-height:1.4; margin:6px auto 0; max-width:15em; }
 .names{ margin:14px 0 12px; font-family:var(--script); font-weight:400; font-size:clamp(50px,14vw,72px); line-height:1; }
-.names em{ display:block; font-style:normal; font-size:.5em; color:var(--gold); margin:-4px 0 -2px; }
-.rule{ width:44px; height:1px; background:var(--gold); margin:0 auto 18px; }
+.names em{ display:block; font-style:normal; font-size:.5em; color:var(--sage); margin:-4px 0 -2px; }
+.rule{ width:44px; height:1px; background:var(--sage); margin:0 auto 18px; }
 .date{ font-size:25px; margin:0 0 6px; }
 .place{ font-weight:500; font-size:17px; letter-spacing:.2em; text-transform:uppercase; margin:0; }
 .town{ font-style:italic; font-size:18px; margin:4px 0 0; color:#7a4a44; }
-.count{ font-style:italic; font-size:18px; color:var(--gold); margin:16px 0 0; min-height:1.2em; }
+.count{ font-style:italic; font-size:18px; color:var(--sage); margin:16px 0 0; min-height:1.2em; }
 .links{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px 24px; margin-top:16px; }
 .links a{ font-size:19px; color:var(--ink); text-decoration:none; padding:10px 2px 3px; border-bottom:1px solid var(--gold); }
-.orn{ display:block; width:90px; margin:34px auto 26px; color:var(--gold); }
+.orn{ display:block; width:90px; margin:34px auto 26px; color:var(--sage); }
 .paint.noi{ width:88%; margin:0 auto; }
 .scroll h2{ font-family:var(--script); font-weight:400; font-size:46px; line-height:1; margin:6px 0 10px; }
 .txt{ font-size:19px; line-height:1.5; margin:0 auto; max-width:24em; padding:0 8px; color:#4a2a2a; }
@@ -97,17 +97,21 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .fld{ display:block; border:0; padding:0; margin:0 0 16px; }
 .fld > span, .fld legend{ display:block; font-size:16px; font-style:italic; color:#6b4a44; margin-bottom:4px; padding:0; }
 .fld input, .fld textarea, .fld select{ width:100%; font:inherit; font-size:18px; color:var(--ink); background:rgba(255,255,255,.55);
-  border:0; border-bottom:1px solid rgba(91,20,38,.35); border-radius:0; padding:8px 4px; min-height:44px; resize:vertical; }
+  border:0; border-bottom:1px solid rgba(122,50,33,.35); border-radius:0; padding:8px 4px; min-height:44px; resize:vertical; }
 .fld input:focus, .fld textarea:focus, .fld select:focus{ outline:none; border-bottom:2px solid var(--gold); background:#fff; }
 .choice{ display:flex; gap:8px; flex-wrap:wrap; }
+.choice.chips label{ flex:1 1 40%; }
+.choice.chips span{ font-size:17px; padding:8px 6px; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:0 12px; align-items:end; }
+.prefaltro{ margin-top:8px; }
 .choice label{ flex:1 1 9em; position:relative; }
 .fld .choice input{ position:absolute; left:0; top:0; width:1px; height:1px; min-height:0; padding:0; opacity:0; pointer-events:none; }
-.choice span{ display:flex; align-items:center; justify-content:center; min-height:44px; padding:8px 10px; border:1px solid rgba(91,20,38,.35); font-size:18px; cursor:pointer; text-align:center; }
+.choice span{ display:flex; align-items:center; justify-content:center; min-height:44px; padding:8px 10px; border:1px solid rgba(122,50,33,.35); font-size:18px; cursor:pointer; text-align:center; }
 .choice input:checked + span{ background:var(--ink); color:#fbeee2; border-color:var(--ink); }
 .choice input:focus-visible + span{ outline:2px solid var(--gold); outline-offset:2px; }
 .rsvp .cta{ display:block; width:100%; border:0; cursor:pointer; font-family:var(--serif); }
 .rsvp .cta[disabled]{ opacity:.6; cursor:wait; }
-.err{ color:#a3233f; font-size:16px; min-height:0; margin:0 0 10px; }
+.err{ color:#b23a2a; font-size:16px; min-height:0; margin:0 0 10px; }
 .err:empty{ display:none; }
 .thanks{ margin:22px auto 0; max-width:24em; padding:22px 18px; border:1px solid rgba(168,128,58,.45); }
 .thanks p{ font-size:19px; margin:0; }
@@ -136,16 +140,16 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .env.open .flap{ transform:perspective(1100px) rotateX(180deg); }
 .flap i{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
   clip-path:polygon(0 0,100% 0,100% 2%,55% 95%,50% 100%,45% 95%,0 2%); }
-.flap .fo{ background:var(--grain), linear-gradient(180deg,#5d1628 0%,#541324 70%,#4a0f1f 100%); }
+.flap .fo{ background:var(--grain), linear-gradient(180deg,#c4643f 0%,#b85a3b 70%,#aa4f33 100%); }
 .flap .fo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.12)); }
-.flap .fi{ transform:rotateX(180deg); background:var(--grain), linear-gradient(0deg,#f2e7d6,#e8dac6); }
+.flap .fi{ transform:rotateX(180deg); background:var(--grain), linear-gradient(0deg,#fbdccd,#f4c3ac); }
 .flapshade{ position:absolute; left:0; right:0; top:0; height:60%; z-index:3; pointer-events:none;
-  background:linear-gradient(180deg, rgba(20,0,5,.28), transparent 70%);
+  background:linear-gradient(180deg, rgba(90,30,12,.22), transparent 70%);
   clip-path:polygon(0 0,100% 0,100% 6%,50% 100%,0 6%); transition:opacity .6s ease; }
 .env.open .flapshade{ opacity:0; }
 
 .seal{ position:absolute; left:50%; top:57%; width:24%; aspect-ratio:1; z-index:6; transform:translate(-50%,-50%);
-  filter:drop-shadow(0 4px 5px rgba(30,0,5,.45)); transition:opacity .7s ease .25s; }
+  filter:drop-shadow(0 4px 5px rgba(80,30,12,.4)); transition:opacity .7s ease .25s; }
 .seal .half{ position:absolute; inset:0; transition:transform .9s cubic-bezier(.2,.75,.25,1); }
 .seal svg{ width:100%; height:100%; display:block; overflow:visible; }
 .seal .hl{ clip-path:polygon(0 0,52% 0,46% 22%,54% 44%,47% 70%,53% 100%,0 100%); }
@@ -202,10 +206,23 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
             </div>
           </fieldset>
           <div class="yes" hidden>
-            <label class="fld"><span>Quante persone in tutto, te compreso?</span>
-              <select name="quanti"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <div class="two">
+              <label class="fld"><span>Persone in tutto, te compreso</span>
+                <select name="quanti"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+              <label class="fld"><span>Di cui bambini</span>
+                <select name="bimbi"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            </div>
             <label class="fld acc" hidden><span>Nomi degli accompagnatori</span><textarea name="acc" rows="2"></textarea></label>
-            <label class="fld"><span>Intolleranze, allergie o esigenze alimentari</span><textarea name="cibo" rows="2"></textarea></label>
+            <fieldset class="fld"><legend>Preferenze alimentari</legend>
+              <div class="choice chips">
+                <label><input type="checkbox" name="pref" value="Nessuna in particolare"><span>Nessuna</span></label>
+                <label><input type="checkbox" name="pref" value="Vegetariana"><span>Vegetariana</span></label>
+                <label><input type="checkbox" name="pref" value="Vegana"><span>Vegana</span></label>
+                <label><input type="checkbox" name="pref" value="Altro"><span>Altro</span></label>
+              </div>
+              <input class="prefaltro" name="prefaltro" placeholder="Specifica, ad esempio niente pesce" hidden>
+            </fieldset>
+            <label class="fld"><span>Allergie o intolleranze</span><textarea name="cibo" rows="2" placeholder="Ad esempio celiachia, lattosio, frutta secca"></textarea></label>
           </div>
           <label class="fld"><span>Un messaggio per gli sposi</span><textarea name="msg" rows="3"></textarea></label>
           <p class="err" id="rsvpErr" role="alert"></p>
@@ -235,10 +252,10 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
     </div>
     <svg class="pocket" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#4f1121"/><stop offset="1" stop-color="#5a1527"/></linearGradient>
-        <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stop-color="#4a0f1f"/><stop offset="1" stop-color="#561425"/></linearGradient>
-        <linearGradient id="gB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5e1729"/><stop offset="1" stop-color="#651a2d"/></linearGradient>
-        <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="-.6" stdDeviation=".7" flood-color="#14000a" flood-opacity=".45"/></filter>
+        <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#a64b31"/><stop offset="1" stop-color="#b5573b"/></linearGradient>
+        <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stop-color="#9e472f"/><stop offset="1" stop-color="#ad5237"/></linearGradient>
+        <linearGradient id="gB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#bd5d40"/><stop offset="1" stop-color="#c4674a"/></linearGradient>
+        <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="-.6" stdDeviation=".7" flood-color="#5a1e0e" flood-opacity=".45"/></filter>
       </defs>
       <path d="M0 0 L69 53 Q71 55 69 57 L0 100Z" fill="url(#gL)"/>
       <path d="M142 0 L73 53 Q71 55 73 57 L142 100Z" fill="url(#gR)" filter="url(#sh)"/>
@@ -266,13 +283,15 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
   document.querySelectorAll('img[data-img]').forEach(i => { i.src = i.dataset.img + '.webp'; });
   /* ---- RSVP: sent to the Google Form ---- */
   const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeraq86mGxyHndSwsF-EmER-wS2Qs6Aeuseqb8eDyCpFTSl0Q/formResponse';
-  const ENTRY = { nome:'entry.393009007', ci:'entry.1047334506', quanti:'entry.1375443446', acc:'entry.87958821', cibo:'entry.186465026', msg:'entry.25588132' };
+  const ENTRY = { nome:'entry.393009007', ci:'entry.1047334506', quanti:'entry.1375443446', acc:'entry.87958821', cibo:'entry.186465026', pref:'entry.1234780897', bimbi:'entry.1024584427', msg:'entry.25588132' };
   const rsvp = document.getElementById('rsvp'), thanks = document.getElementById('thanks'), err = document.getElementById('rsvpErr'), btn = document.getElementById('rsvpBtn');
   const yes = rsvp.querySelector('.yes'), acc = rsvp.querySelector('.acc');
   const sync = () => {
     const ci = rsvp.querySelector('input[name=ci]:checked');
     yes.hidden = !(ci && ci.value.startsWith('Sì'));
     acc.hidden = rsvp.quanti.value === '1';
+    const altro = rsvp.querySelector('input[name=pref][value=Altro]');
+    rsvp.prefaltro.hidden = !altro.checked;
   };
   rsvp.addEventListener('change', sync);
   rsvp.addEventListener('submit', async e => {
@@ -286,6 +305,9 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
     if (coming){
       body.append(ENTRY.quanti, rsvp.quanti.value);
       if (rsvp.quanti.value !== '1') body.append(ENTRY.acc, rsvp.acc.value.trim());
+      body.append(ENTRY.bimbi, rsvp.bimbi.value);
+      const prefs = [...rsvp.querySelectorAll('input[name=pref]:checked')].map(i => i.value === 'Altro' ? ('Altro: ' + rsvp.prefaltro.value.trim()) : i.value);
+      body.append(ENTRY.pref, prefs.join(', '));
       body.append(ENTRY.cibo, rsvp.cibo.value.trim());
     }
     body.append(ENTRY.msg, rsvp.msg.value.trim());
@@ -324,10 +346,10 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
     '<path d="M2 -47 C20 -50 33 -40 42 -27 C50 -14 49 3 46 15 C42 30 30 45 10 48 C-8 51 -26 45 -38 33 C-49 21 -50 3 -47 -12 C-43 -30 -22 -45 2 -47Z" fill="#000" filter="url(#wn)"/>' +
     '<circle r="34" fill="url(#sg2)"/>' +
     '<circle r="34" fill="none" stroke="#5b3b0e" stroke-opacity=".35" stroke-width="1.4"/>' +
-    '<circle r="29" fill="none" stroke="#4d0e20" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="1.2 2.6" stroke-linecap="round"/>' +
+    '<circle r="29" fill="none" stroke="#7a3221" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="1.2 2.6" stroke-linecap="round"/>' +
     '<path d="M-38 -12 A40 40 0 0 1 -12 -38" fill="none" stroke="#fff6d8" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>' +
     '<text y="8" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="27" transform="translate(.7 .9)" fill="#000" fill-opacity=".28">A&amp;E</text>' +
-    '<text y="8" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="27" fill="#4d0e20">A&amp;E</text></svg>';
+    '<text y="8" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="27" fill="#7a3221">A&amp;E</text></svg>';
   seal.innerHTML = '<span class="half hl">' + sealSVG() + '</span><span class="half hr">' + sealSVG().replace(/id="(sg2?|wn)"/g, 'id="$1b"').replace(/url\(#(sg2?|wn)\)/g, 'url(#$1b)') + '</span>';
 
   const letter = document.getElementById('letter'), scroll = document.getElementById('scroll');
