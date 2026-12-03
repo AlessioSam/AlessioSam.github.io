@@ -73,6 +73,8 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .env.read .pocket, .env.read .pgrain, .env.read .flapshade{ pointer-events:none; }
 .env.read .flap{ opacity:0; transition:transform 1.3s var(--ease-io), opacity .6s ease; }
 .env.read .flapshade{ opacity:0; }
+.scroll > #orn1 ~ *{ transition:opacity .9s ease; }
+.env:not(.scrolled) .scroll > #orn1 ~ *{ opacity:0; }
 .paint{ width:100%; mix-blend-mode:multiply; }
 .lead{ font-style:italic; font-size:20px; line-height:1.4; margin:18px auto 0; max-width:15em; }
 .names{ margin:14px 0 12px; font-family:var(--script); font-weight:400; font-size:clamp(50px,14vw,72px); line-height:1; }
@@ -202,7 +204,7 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
           <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Matrimonio+di+Alessio+%26+Erika&amp;dates=20270618/20270619&amp;location=Casale+Malatesta%2C+Via+Casale+di+Malatesta+21%2C+00049+Velletri+RM" target="_blank" rel="noopener">Aggiungi al calendario</a>
           <a href="conferma.html">Conferma la presenza</a>
         </div>
-        <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+        <svg class="orn" id="orn1" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
         <img class="paint noi" data-img="noi" alt="Acquerello di Alessio ed Erika abbracciati, con un arcobaleno alle spalle" loading="lazy">
         <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
         <h2>Il luogo</h2>
@@ -290,13 +292,16 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
     const H = window.innerHeight;
     env.style.transform = 'none';
     const r = env.getBoundingClientRect();
-    const targetTop = H - r.height * 0.6;            /* envelope rests low, its pocket still visible */
-    env.style.transform = 'translateY(' + (targetTop - r.top) + 'px)';
     const safe = parseFloat(getComputedStyle(table).paddingTop) || 0;
+    const orn = document.getElementById('orn1');
+    const ornBottom = (safe + MARGIN) + orn.getBoundingClientRect().bottom - scroll.getBoundingClientRect().top + scroll.scrollTop;   /* on screen, letter at its top */
+    /* the letter comes out only down to the first ornament: the envelope's top edge sits just below it */
+    const targetTop = Math.min(H - r.height * 0.32, Math.max(H - r.height * 0.75, ornBottom + 10));
+    env.style.transform = 'translateY(' + (targetTop - r.top) + 'px)';
     const top = (safe + MARGIN) - targetTop;          /* letter top, relative to the envelope */
     letter.style.top = top + 'px';
     letter.style.height = (r.height * 0.97 - top) + 'px';
-    scroll.style.setProperty('--tail', Math.round(r.height * 0.62 + 30) + 'px');
+    scroll.style.setProperty('--tail', Math.round(H - targetTop + 30) + 'px');
   }
   function read(){
     table.classList.add('reading'); env.classList.add('read'); env.classList.remove('out');
@@ -313,7 +318,9 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
     later(read, 3300);
     later(() => { state = 'open'; }, 4800);
   }
+  scroll.addEventListener('scroll', () => { if (scroll.scrollTop > 8) env.classList.add('scrolled'); }, { passive:true });
   function reset(){
+    env.classList.remove('scrolled');
     timers.forEach(clearTimeout); timers = [];
     scroll.scrollTop = 0;
     env.classList.remove('read'); table.classList.remove('reading');
@@ -323,6 +330,7 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
     later(() => { seal.classList.remove('cracked'); table.classList.remove('opening'); state = 'closed'; }, 2900);
     state = 'closing';
   }
+  if (document.fonts) document.fonts.ready.then(() => { if (env.classList.contains('read')) layoutRead(); });
   addEventListener('resize', () => { if (env.classList.contains('read')) { env.classList.add('instant'); layoutRead(); requestAnimationFrame(() => env.classList.remove('instant')); } });
   if (location.hash === '#aperto'){
     [table, env, letter].forEach(el => el.classList.add('instant'));
