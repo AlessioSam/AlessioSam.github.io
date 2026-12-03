@@ -71,6 +71,8 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .env.read .scroll{ overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
 .env{ transition:transform 1.5s var(--ease-io); }
 .env.read .pocket, .env.read .pgrain, .env.read .flapshade{ pointer-events:none; }
+.env.read .flap{ opacity:0; transition:transform 1.3s var(--ease-io), opacity .6s ease; }
+.env.read .flapshade{ opacity:0; }
 .paint{ width:100%; mix-blend-mode:multiply; }
 .lead{ font-style:italic; font-size:20px; line-height:1.4; margin:6px auto 0; max-width:15em; }
 .names{ margin:14px 0 12px; font-family:var(--script); font-weight:400; font-size:clamp(50px,14vw,72px); line-height:1; }
@@ -234,7 +236,7 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
       <g fill="none" stroke="#a5482c" stroke-opacity=".35" stroke-width=".7" filter="url(#soft)">
         <path d="M142 0 L73 53 Q71 55 73 57 L142 100"/>
         <path d="M0 100 L67 47 Q71 44 75 47 L142 100"/>
-        <path d="M.5 .5 H141.5 V99.5 H.5Z" stroke-opacity=".25"/>
+        <path d="M.5 .5 V99.5 H141.5 V.5" stroke-opacity=".25"/>
       </g>
     </svg>
     <div class="pgrain"></div>
