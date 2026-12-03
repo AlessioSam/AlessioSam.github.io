@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conferma la tua presenza · Alessio &amp; Erika</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal — a real stationery suite, nothing that looks like a web page.
+   IDEA: a bordeaux envelope on a linen table; the flap lifts, the card slides out.
+   PICTURE: watercolours painted from the Casale Malatesta and from Alessio & Erika's own photo.
+   COLOUR and TYPE: bordeaux, ivory cotton paper, old gold; Pinyon Script names, Cormorant Garamond text.
+   LAYOUT: envelope alone on screen; then two printed cards on the table, one under the other. */
+:root{
+  --ink:#7a3221; --sage:#6f7d52; --salmon:#f2a285; --gold:#a8803a; --paper:#fffaf3; --linen:#efe2d4;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --script:"Pinyon Script", "Snell Roundhand", cursive;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0 0 0 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --weave:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6'><path d='M0 0h6M0 3h6' stroke='%23000' stroke-opacity='.035'/><path d='M0 0v6M3 0v6' stroke='%23fff' stroke-opacity='.25'/></svg>");
+}
+*,*::before,*::after{ box-sizing:border-box; min-width:0; }
+html,body{ height:100%; }
+body{ margin:0; background:var(--linen); color:var(--ink); font-family:var(--serif); overflow:hidden; -webkit-tap-highlight-color:transparent; }
+img{ display:block; }
+button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; padding:0; }
+:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+/* ================= TABLE + ENVELOPE ================= */
+.table{ position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  background:var(--grain), radial-gradient(120% 90% at 50% 35%, #f8efe5 0%, #eddccb 70%, #e1cbb4 100%);
+  transition:opacity 1.3s ease; }
+.table.reading .kicker, .table.reading .hint{ opacity:0; }
+.kicker{ margin:0 0 clamp(120px,26vh,220px); font-family:var(--script); font-size:clamp(34px,9vw,46px); color:var(--ink); transition:opacity .8s ease; }
+.hint{ margin:34px 0 0; font-style:italic; font-size:18px; color:#7a5a52; transition:opacity .6s ease; }
+.table.opening .hint, .table.opening .kicker{ opacity:0; }
+
+.env{ position:relative; width:min(92vw,540px); aspect-ratio:1.42; }
+.env::before{ content:""; position:absolute; inset:1% 1% 0; border-radius:3px; z-index:0;
+  box-shadow:0 20px 34px -12px rgba(120,60,35,.35), 0 2px 5px rgba(120,60,35,.18); }
+.back{ position:absolute; inset:.6%; z-index:1; border-radius:2px;
+  background:url(img/env-inside.jpg) center/cover; filter:saturate(.95) brightness(.93); }
+.letter{ position:absolute; left:5%; right:5%; top:4%; height:93%; z-index:2;
+  background:var(--grain), var(--paper); border-radius:1px; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(168,128,58,.25) inset, 0 6px 14px rgba(40,10,10,.25);
+  transition:transform 1.6s var(--ease), top 1.5s var(--ease-io), height 1.5s var(--ease-io); }
+.letter::after{ content:""; position:absolute; inset:9px; border:1px solid rgba(168,128,58,.45); pointer-events:none; z-index:1; }
+.env.out .letter{ transform:translateY(-58%); }
+.env.read .letter{ transform:none; box-shadow:0 0 0 1px rgba(168,128,58,.25) inset, 0 10px 30px rgba(40,10,10,.28); }
+.scroll{ position:absolute; inset:0; overflow:hidden; text-align:center; padding:18px 16px var(--tail,60px);
+  scrollbar-width:none; overscroll-behavior:contain; }
+.scroll::-webkit-scrollbar{ display:none; }
+.env.read .scroll{ overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
+.env{ transition:transform 1.5s var(--ease-io); }
+.env.read .pocket, .env.read .pgrain, .env.read .flapshade{ pointer-events:none; }
+.paint{ width:100%; mix-blend-mode:multiply; }
+.lead{ font-style:italic; font-size:20px; line-height:1.4; margin:6px auto 0; max-width:15em; }
+.names{ margin:14px 0 12px; font-family:var(--script); font-weight:400; font-size:clamp(50px,14vw,72px); line-height:1; }
+.names em{ display:block; font-style:normal; font-size:.5em; color:var(--sage); margin:-4px 0 -2px; }
+.rule{ width:44px; height:1px; background:var(--sage); margin:0 auto 18px; }
+.date{ font-size:25px; margin:0 0 6px; }
+.place{ font-weight:500; font-size:17px; letter-spacing:.2em; text-transform:uppercase; margin:0; }
+.town{ font-style:italic; font-size:18px; margin:4px 0 0; color:#7a4a44; }
+.count{ font-style:italic; font-size:18px; color:var(--sage); margin:16px 0 0; min-height:1.2em; }
+.links{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px 24px; margin-top:16px; }
+.links a{ font-size:19px; color:var(--ink); text-decoration:none; padding:10px 2px 3px; border-bottom:1px solid var(--gold); }
+.orn{ display:block; width:90px; margin:34px auto 26px; color:var(--sage); }
+.paint.noi{ width:88%; margin:0 auto; }
+.scroll h2{ font-family:var(--script); font-weight:400; font-size:46px; line-height:1; margin:6px 0 10px; }
+.txt{ font-size:19px; line-height:1.5; margin:0 auto; max-width:24em; padding:0 8px; color:#4a2a2a; }
+.addr{ font-style:italic; font-size:17px; color:#7a5a52; margin:10px 0 0; }
+.box{ display:block; margin:22px auto 0; max-width:21em; padding:18px 16px 16px; text-decoration:none; color:var(--ink);
+  border:1px solid rgba(184,90,59,.55); outline:1px solid rgba(184,90,59,.25); outline-offset:4px;
+  background:url(img/env-inside.jpg) center/cover; box-shadow:0 8px 18px -12px rgba(120,50,30,.5); transition:transform .25s ease; }
+.box:hover{ transform:translateY(-2px); }
+.box-t{ display:block; font-family:var(--script); font-size:34px; line-height:1.15; }
+.box-s{ display:block; margin-top:4px; font-style:italic; font-size:17px; color:#8a4a36; text-decoration:underline; text-underline-offset:4px; }
+.cta-wrap{ margin:22px 0 0; }
+.cta{ display:inline-block; min-height:44px; padding:12px 26px; background:var(--ink); color:#fbeee2; text-decoration:none; font-size:19px; border-radius:1px;
+  box-shadow:0 0 0 1px var(--ink), 0 0 0 4px var(--paper), 0 0 0 5px rgba(168,128,58,.7); }
+.cta.alt{ background:transparent; color:var(--ink); box-shadow:0 0 0 1px var(--gold); }
+.soon{ font-style:italic; font-size:16px; color:#7a5a52; margin:12px 0 0; }
+.rsvp{ text-align:left; margin:22px auto 0; max-width:24em; padding:20px 18px 22px; border:1px solid rgba(168,128,58,.45); }
+.rsvp h3, .thanks .big{ font-family:var(--script); font-weight:400; font-size:36px; line-height:1.1; margin:0 0 10px; text-align:center; }
+.fld{ display:block; border:0; padding:0; margin:0 0 16px; }
+.fld > span, .fld legend{ display:block; font-size:16px; font-style:italic; color:#6b4a44; margin-bottom:4px; padding:0; }
+.fld input, .fld textarea, .fld select{ width:100%; font:inherit; font-size:18px; color:var(--ink); background:rgba(255,255,255,.55);
+  border:0; border-bottom:1px solid rgba(122,50,33,.35); border-radius:0; padding:8px 4px; min-height:44px; resize:vertical; }
+.fld input:focus, .fld textarea:focus, .fld select:focus{ outline:none; border-bottom:2px solid var(--gold); background:#fff; }
+.choice{ display:flex; gap:8px; flex-wrap:wrap; }
+.choice.chips label{ flex:1 1 40%; }
+.choice.chips span{ font-size:17px; padding:8px 6px; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:0 12px; align-items:end; }
+.prefaltro{ margin-top:8px; }
+.choice label{ flex:1 1 9em; position:relative; }
+.fld .choice input{ position:absolute; left:0; top:0; width:1px; height:1px; min-height:0; padding:0; opacity:0; pointer-events:none; }
+.choice span{ display:flex; align-items:center; justify-content:center; min-height:44px; padding:8px 10px; border:1px solid rgba(122,50,33,.35); font-size:18px; cursor:pointer; text-align:center; }
+.choice input:checked + span{ background:var(--ink); color:#fbeee2; border-color:var(--ink); }
+.choice input:focus-visible + span{ outline:2px solid var(--gold); outline-offset:2px; }
+.rsvp .cta{ display:block; width:100%; border:0; cursor:pointer; font-family:var(--serif); }
+.rsvp .cta[disabled]{ opacity:.6; cursor:wait; }
+.err{ color:#b23a2a; font-size:16px; min-height:0; margin:0 0 10px; }
+.err:empty{ display:none; }
+.thanks{ margin:22px auto 0; max-width:24em; padding:22px 18px; border:1px solid rgba(168,128,58,.45); }
+.thanks p{ font-size:19px; margin:0; }
+.gift{ margin:20px auto 0; max-width:22em; padding:16px 18px 18px; border:1px solid rgba(168,128,58,.45); }
+.gl{ font-size:15px; font-style:italic; color:#7a5a52; margin:12px 0 0; }
+.gl:first-child{ margin-top:0; }
+.gv{ font-size:20px; margin:2px 0 0; overflow-wrap:anywhere; }
+.mono{ letter-spacing:.06em; }
+.copy{ margin-top:6px; min-height:40px; padding:6px 14px; font-size:16px; color:var(--ink); border:1px solid var(--gold); }
+.paint.safari{ width:82%; margin:16px auto 0; }
+.views{ display:grid; grid-template-columns:1fr; gap:4px; margin:16px 0 0; }
+.views figure{ margin:0; }
+.views figcaption{ font-style:italic; font-size:17px; color:#6b4a44; margin-top:-2px; }
+.foot{ font-style:italic; font-size:18px; color:#7a5a52; margin:30px 0 0; }
+.again{ display:block; margin:4px auto 0; font-size:16px; color:var(--ink); text-decoration:underline; text-underline-offset:4px; padding:12px; }
+.cue{ position:absolute; left:0; right:0; top:calc(10px + env(safe-area-inset-top,0px)); margin:0; text-align:center; z-index:20;
+  font-style:italic; font-size:16px; color:#7a5a52; opacity:0; transition:opacity .8s ease; pointer-events:none; }
+.table.reading .cue{ opacity:0; }
+.pocket{ position:absolute; inset:0; z-index:3; width:100%; height:100%; overflow:visible; }
+.pgrain{ position:absolute; inset:0; z-index:3; pointer-events:none; background:none;
+  clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%); }
+
+.flap{ position:absolute; left:0; right:0; top:0; height:57%; z-index:4; transform-origin:50% 0;
+  transform:perspective(1100px) rotateX(0deg); transform-style:preserve-3d; transition:transform 1.3s var(--ease-io); }
+.flap.behind{ z-index:1; }
+.env.open .flap{ transform:perspective(1100px) rotateX(180deg); }
+.flap i{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  clip-path:polygon(0 0,100% 0,100% 2%,55% 95%,50% 100%,45% 95%,0 2%); }
+.flap .fo{ background:url(img/env-flap.jpg) center/cover; }
+.flap .fo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.12)); }
+.flap .fi{ transform:rotateX(180deg); background:url(img/env-inside.jpg) center/cover; }
+.flapshade{ position:absolute; left:0; right:0; top:0; height:60%; z-index:3; pointer-events:none;
+  background:linear-gradient(180deg, rgba(120,50,25,.14), transparent 70%);
+  clip-path:polygon(0 0,100% 0,100% 6%,50% 100%,0 6%); transition:opacity .6s ease; }
+.env.open .flapshade{ opacity:0; }
+
+.seal{ position:absolute; left:50%; top:57%; width:24%; aspect-ratio:1; z-index:6; transform:translate(-50%,-50%);
+  filter:drop-shadow(0 4px 5px rgba(80,30,12,.4)); transition:opacity .7s ease .25s; }
+.seal .half{ position:absolute; inset:0; transition:transform .9s cubic-bezier(.2,.75,.25,1); }
+.seal svg{ width:100%; height:100%; display:block; overflow:visible; }
+.seal .hl{ clip-path:polygon(0 0,52% 0,46% 22%,54% 44%,47% 70%,53% 100%,0 100%); }
+.seal .hr{ clip-path:polygon(52% 0,100% 0,100% 100%,53% 100%,47% 70%,54% 44%,46% 22%); }
+.seal.cracked{ opacity:0; pointer-events:none; }
+.seal.cracked .hl{ transform:translate(-14%,10%) rotate(-10deg); }
+.seal.cracked .hr{ transform:translate(14%,12%) rotate(9deg); }
+.instant, .instant *{ transition:none !important; }
+
+@media (prefers-reduced-motion: reduce){
+  .letter, .env, .flap, .seal, .seal .half{ transition:none !important; }
+}
+</style>
+<style>
+body{ overflow:auto; height:auto; min-height:100%; background:var(--grain), radial-gradient(120% 90% at 50% 0%, #f8efe5 0%, #eddccb 70%, #e1cbb4 100%) fixed; }
+.page{ position:relative; width:min(100% - 24px, 500px); margin:calc(18px + env(safe-area-inset-top,0px)) auto calc(30px + env(safe-area-inset-bottom,0px));
+  background:var(--grain), var(--paper); padding:22px 18px 34px; text-align:center;
+  box-shadow:0 0 0 1px rgba(168,128,58,.25) inset, 0 18px 40px -18px rgba(120,60,35,.45); }
+.page::after{ content:""; position:absolute; inset:9px; border:1px solid rgba(168,128,58,.45); pointer-events:none; }
+.back{ display:inline-block; position:relative; z-index:2; font-style:italic; font-size:17px; color:var(--ink); text-decoration:none; padding:8px 10px; border-bottom:1px solid var(--sage); }
+.page h1{ font-family:var(--script); font-weight:400; font-size:clamp(40px,11vw,52px); line-height:1.05; margin:4px 0 10px; color:var(--ink); }
+.page .paint{ width:92%; margin:14px auto 4px; }
+.page .txt{ position:relative; z-index:2; }
+.sign{ font-family:var(--script); font-size:30px; color:var(--ink); margin:26px 0 0; }
+</style>
+</head>
+<body>
+<main class="page">
+  <a class="back" href="index.html#aperto">← Torna all'invito</a>
+  <img class="paint" src="img/festa.webp" alt="Acquerello: Erika balla al suono del sax mentre Alessio si abbuffa al buffet">
+  <h1>Conferma la tua presenza</h1>
+  <p class="txt">Venerdì 18 giugno 2027 al Casale Malatesta ci sarà da brindare, ridere e ballare fino a tardi. Facci sapere se ci sarai: ci aiuta tantissimo a organizzare tutto.</p>
+        <form class="rsvp" id="rsvp" novalidate>
+                    <label class="fld"><span>Nome e cognome</span><input name="nome" autocomplete="name" required></label>
+          <fieldset class="fld"><legend>Ci sarai?</legend>
+            <div class="choice">
+              <label><input type="radio" name="ci" value="Sì, ci sarò!" required><span>Sì, ci sarò!</span></label>
+              <label><input type="radio" name="ci" value="Purtroppo non potrò esserci"><span>Purtroppo no</span></label>
+            </div>
+          </fieldset>
+          <div class="yes" hidden>
+            <div class="two">
+              <label class="fld"><span>N. persone adulte<br>(te compreso)</span>
+                <select name="quanti"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+              <label class="fld"><span>N. bambini</span>
+                <select name="bimbi"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            </div>
+            <label class="fld acc" hidden><span>Nomi degli accompagnatori (adulti e bambini)</span><textarea name="acc" rows="2"></textarea></label>
+            <fieldset class="fld"><legend>Preferenze alimentari</legend>
+              <div class="choice chips">
+                <label><input type="checkbox" name="pref" value="Nessuna in particolare"><span>Nessuna</span></label>
+                <label><input type="checkbox" name="pref" value="Vegetariana"><span>Vegetariana</span></label>
+                <label><input type="checkbox" name="pref" value="Vegana"><span>Vegana</span></label>
+                <label><input type="checkbox" name="pref" value="Altro"><span>Altro</span></label>
+              </div>
+              <input class="prefaltro" name="prefaltro" placeholder="Specifica, ad esempio niente pesce" hidden>
+            </fieldset>
+            <label class="fld"><span>Allergie o intolleranze</span><textarea name="cibo" rows="2" placeholder="Ad esempio celiachia, lattosio, frutta secca"></textarea></label>
+          </div>
+          <label class="fld"><span>Un messaggio per gli sposi</span><textarea name="msg" rows="3"></textarea></label>
+          <p class="err" id="rsvpErr" role="alert"></p>
+          <button class="cta" type="submit" id="rsvpBtn">Invia la risposta</button>
+        </form>
+        <div class="thanks" id="thanks" hidden role="status">
+          <p class="big" id="thanksBig">Grazie!</p>
+          <p id="thanksTxt">Abbiamo ricevuto la tua risposta.</p>
+          <button class="again" type="button" id="rsvpAgain">Modifica o invia un'altra risposta</button>
+        </div>
+
+  <p class="sign">Alessio &amp; Erika</p>
+</main>
+<script>
+{
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---- RSVP: sent to the Google Form ---- */
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeraq86mGxyHndSwsF-EmER-wS2Qs6Aeuseqb8eDyCpFTSl0Q/formResponse';
+  const ENTRY = { nome:'entry.393009007', ci:'entry.1047334506', quanti:'entry.1375443446', acc:'entry.87958821', cibo:'entry.186465026', pref:'entry.1234780897', bimbi:'entry.1024584427', msg:'entry.25588132' };
+  const rsvp = document.getElementById('rsvp'), thanks = document.getElementById('thanks'), err = document.getElementById('rsvpErr'), btn = document.getElementById('rsvpBtn');
+  const yes = rsvp.querySelector('.yes'), acc = rsvp.querySelector('.acc');
+  const sync = () => {
+    const ci = rsvp.querySelector('input[name=ci]:checked');
+    yes.hidden = !(ci && ci.value.startsWith('Sì'));
+    acc.hidden = rsvp.quanti.value === '1' && rsvp.bimbi.value === '0';
+    const altro = rsvp.querySelector('input[name=pref][value=Altro]');
+    rsvp.prefaltro.hidden = !altro.checked;
+  };
+  rsvp.addEventListener('change', sync);
+  rsvp.addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = '';
+    const nome = rsvp.nome.value.trim(), ci = rsvp.querySelector('input[name=ci]:checked');
+    if (!nome){ err.textContent = 'Scrivi il tuo nome e cognome.'; rsvp.nome.focus(); return; }
+    if (!ci){ err.textContent = 'Dicci se ci sarai.'; return; }
+    const coming = ci.value.startsWith('Sì');
+    const body = new URLSearchParams();
+    body.append(ENTRY.nome, nome); body.append(ENTRY.ci, ci.value);
+    if (coming){
+      body.append(ENTRY.quanti, rsvp.quanti.value);
+      if (!acc.hidden) body.append(ENTRY.acc, rsvp.acc.value.trim());
+      body.append(ENTRY.bimbi, rsvp.bimbi.value);
+      const prefs = [...rsvp.querySelectorAll('input[name=pref]:checked')].map(i => i.value === 'Altro' ? ('Altro: ' + rsvp.prefaltro.value.trim()) : i.value);
+      body.append(ENTRY.pref, prefs.join(', '));
+      body.append(ENTRY.cibo, rsvp.cibo.value.trim());
+    }
+    body.append(ENTRY.msg, rsvp.msg.value.trim());
+    btn.disabled = true; btn.textContent = 'Invio in corso…';
+    try{
+      await fetch(FORM, { method:'POST', mode:'no-cors', body });
+      document.getElementById('thanksBig').textContent = coming ? 'Grazie!' : 'Ci mancherai';
+      document.getElementById('thanksTxt').textContent = coming
+        ? 'Abbiamo ricevuto la tua risposta. Non vediamo l\'ora di festeggiare con te!'
+        : 'Abbiamo ricevuto la tua risposta. Grazie di avercelo fatto sapere.';
+      rsvp.hidden = true; thanks.hidden = false;
+    }catch(_){
+      err.textContent = 'Non siamo riusciti a inviare la risposta. Controlla la connessione e riprova.';
+    }
+    btn.disabled = false; btn.textContent = 'Invia la risposta';
+  });
+  document.getElementById('rsvpAgain').addEventListener('click', () => { thanks.hidden = true; rsvp.hidden = false; });
+
+}
+</script>
+</body>
+</html>

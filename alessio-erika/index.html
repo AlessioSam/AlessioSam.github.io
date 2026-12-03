@@ -55,9 +55,9 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 
 .env{ position:relative; width:min(92vw,540px); aspect-ratio:1.42; }
 .env::before{ content:""; position:absolute; inset:1% 1% 0; border-radius:3px; z-index:0;
-  box-shadow:0 22px 36px -10px rgba(70,35,25,.45), 0 3px 6px rgba(70,35,25,.22); }
+  box-shadow:0 20px 34px -12px rgba(120,60,35,.35), 0 2px 5px rgba(120,60,35,.18); }
 .back{ position:absolute; inset:.6%; z-index:1; border-radius:2px;
-  background:var(--grain), linear-gradient(180deg,#e38c70,#f2a889); }
+  background:url(img/env-inside.jpg) center/cover; filter:saturate(.95) brightness(.93); }
 .letter{ position:absolute; left:5%; right:5%; top:4%; height:93%; z-index:2;
   background:var(--grain), var(--paper); border-radius:1px; overflow:hidden;
   box-shadow:0 0 0 1px rgba(168,128,58,.25) inset, 0 6px 14px rgba(40,10,10,.25);
@@ -87,6 +87,12 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .scroll h2{ font-family:var(--script); font-weight:400; font-size:46px; line-height:1; margin:6px 0 10px; }
 .txt{ font-size:19px; line-height:1.5; margin:0 auto; max-width:24em; padding:0 8px; color:#4a2a2a; }
 .addr{ font-style:italic; font-size:17px; color:#7a5a52; margin:10px 0 0; }
+.box{ display:block; margin:22px auto 0; max-width:21em; padding:18px 16px 16px; text-decoration:none; color:var(--ink);
+  border:1px solid rgba(184,90,59,.55); outline:1px solid rgba(184,90,59,.25); outline-offset:4px;
+  background:url(img/env-inside.jpg) center/cover; box-shadow:0 8px 18px -12px rgba(120,50,30,.5); transition:transform .25s ease; }
+.box:hover{ transform:translateY(-2px); }
+.box-t{ display:block; font-family:var(--script); font-size:34px; line-height:1.15; }
+.box-s{ display:block; margin-top:4px; font-style:italic; font-size:17px; color:#8a4a36; text-decoration:underline; text-underline-offset:4px; }
 .cta-wrap{ margin:22px 0 0; }
 .cta{ display:inline-block; min-height:44px; padding:12px 26px; background:var(--ink); color:#fbeee2; text-decoration:none; font-size:19px; border-radius:1px;
   box-shadow:0 0 0 1px var(--ink), 0 0 0 4px var(--paper), 0 0 0 5px rgba(168,128,58,.7); }
@@ -131,7 +137,7 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
   font-style:italic; font-size:16px; color:#7a5a52; opacity:0; transition:opacity .8s ease; pointer-events:none; }
 .table.reading .cue{ opacity:0; }
 .pocket{ position:absolute; inset:0; z-index:3; width:100%; height:100%; overflow:visible; }
-.pgrain{ position:absolute; inset:0; z-index:3; pointer-events:none; background:var(--grain);
+.pgrain{ position:absolute; inset:0; z-index:3; pointer-events:none; background:none;
   clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%); }
 
 .flap{ position:absolute; left:0; right:0; top:0; height:57%; z-index:4; transform-origin:50% 0;
@@ -140,11 +146,11 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .env.open .flap{ transform:perspective(1100px) rotateX(180deg); }
 .flap i{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
   clip-path:polygon(0 0,100% 0,100% 2%,55% 95%,50% 100%,45% 95%,0 2%); }
-.flap .fo{ background:var(--grain), linear-gradient(180deg,#c4643f 0%,#b85a3b 70%,#aa4f33 100%); }
+.flap .fo{ background:url(img/env-flap.jpg) center/cover; }
 .flap .fo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.12)); }
-.flap .fi{ transform:rotateX(180deg); background:var(--grain), linear-gradient(0deg,#fbdccd,#f4c3ac); }
+.flap .fi{ transform:rotateX(180deg); background:url(img/env-inside.jpg) center/cover; }
 .flapshade{ position:absolute; left:0; right:0; top:0; height:60%; z-index:3; pointer-events:none;
-  background:linear-gradient(180deg, rgba(90,30,12,.22), transparent 70%);
+  background:linear-gradient(180deg, rgba(120,50,25,.14), transparent 70%);
   clip-path:polygon(0 0,100% 0,100% 6%,50% 100%,0 6%); transition:opacity .6s ease; }
 .env.open .flapshade{ opacity:0; }
 
@@ -183,7 +189,7 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Casale+Malatesta%2C+Via+Casale+di+Malatesta+21%2C+00049+Velletri+RM" target="_blank" rel="noopener">Come arrivare</a>
           <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Matrimonio+di+Alessio+%26+Erika&amp;dates=20270618/20270619&amp;location=Casale+Malatesta%2C+Via+Casale+di+Malatesta+21%2C+00049+Velletri+RM" target="_blank" rel="noopener">Aggiungi al calendario</a>
-          <a href="#rsvp" id="toRsvp">Conferma la presenza</a>
+          <a href="conferma.html">Conferma la presenza</a>
         </div>
         <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
         <img class="paint noi" data-img="noi" alt="Acquerello di Alessio ed Erika abbracciati, con un arcobaleno alle spalle" loading="lazy">
@@ -196,55 +202,19 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
         <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
         <h2>La festa</h2>
         <p class="txt">Vi aspetta una festa a modo nostro: si brinda spesso, si ride tanto e si balla fino a tardi. Lasciate a casa la timidezza e portate scarpe comode, perché vogliamo che nessuno si risparmi!</p>
-        <form class="rsvp" id="rsvp" novalidate>
-          <h3>Conferma la tua presenza</h3>
-          <label class="fld"><span>Nome e cognome</span><input name="nome" autocomplete="name" required></label>
-          <fieldset class="fld"><legend>Ci sarai?</legend>
-            <div class="choice">
-              <label><input type="radio" name="ci" value="Sì, ci sarò!" required><span>Sì, ci sarò!</span></label>
-              <label><input type="radio" name="ci" value="Purtroppo non potrò esserci"><span>Purtroppo no</span></label>
-            </div>
-          </fieldset>
-          <div class="yes" hidden>
-            <div class="two">
-              <label class="fld"><span>Persone in tutto, te compreso</span>
-                <select name="quanti"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
-              <label class="fld"><span>Di cui bambini</span>
-                <select name="bimbi"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-            </div>
-            <label class="fld acc" hidden><span>Nomi degli accompagnatori</span><textarea name="acc" rows="2"></textarea></label>
-            <fieldset class="fld"><legend>Preferenze alimentari</legend>
-              <div class="choice chips">
-                <label><input type="checkbox" name="pref" value="Nessuna in particolare"><span>Nessuna</span></label>
-                <label><input type="checkbox" name="pref" value="Vegetariana"><span>Vegetariana</span></label>
-                <label><input type="checkbox" name="pref" value="Vegana"><span>Vegana</span></label>
-                <label><input type="checkbox" name="pref" value="Altro"><span>Altro</span></label>
-              </div>
-              <input class="prefaltro" name="prefaltro" placeholder="Specifica, ad esempio niente pesce" hidden>
-            </fieldset>
-            <label class="fld"><span>Allergie o intolleranze</span><textarea name="cibo" rows="2" placeholder="Ad esempio celiachia, lattosio, frutta secca"></textarea></label>
-          </div>
-          <label class="fld"><span>Un messaggio per gli sposi</span><textarea name="msg" rows="3"></textarea></label>
-          <p class="err" id="rsvpErr" role="alert"></p>
-          <button class="cta" type="submit" id="rsvpBtn">Invia la risposta</button>
-        </form>
-        <div class="thanks" id="thanks" hidden role="status">
-          <p class="big" id="thanksBig">Grazie!</p>
-          <p id="thanksTxt">Abbiamo ricevuto la tua risposta.</p>
-          <button class="again" type="button" id="rsvpAgain">Modifica o invia un'altra risposta</button>
-        </div>
+        <a class="box" href="conferma.html">
+          <span class="box-t">Conferma la tua presenza</span>
+          <span class="box-s">Clicca qui</span>
+        </a>
 
         <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
         <h2>Il viaggio di nozze</h2>
         <p class="txt">Partiremo alla scoperta dell'Africa e del Madagascar. Se vi fa piacere farci un regalo, potete accompagnarci contribuendo al nostro viaggio.</p>
         <img class="paint safari" data-img="safari" alt="Acquerello buffo: un leone addenta Alessio mentre Erika lo fotografa con la reflex" loading="lazy">
-        <div class="gift">
-          <p class="gl">Intestato a</p><p class="gv">TO DO</p>
-          <p class="gl">IBAN</p><p class="gv mono" id="iban">TO DO</p>
-          <button class="copy" type="button" data-copy="iban">Copia IBAN</button>
-          <p class="gl">Causale</p><p class="gv" id="causale">Viaggio di nozze Alessio &amp; Erika</p>
-          <button class="copy" type="button" data-copy="causale">Copia causale</button>
-        </div>
+        <a class="box" href="viaggio.html">
+          <span class="box-t">Contribuisci al viaggio!</span>
+          <span class="box-s">Clicca qui</span>
+        </a>
 
         <p class="foot">Tutti i dettagli seguiranno.</p>
         <button class="again" id="replay">Rimetti nella busta</button>
@@ -252,15 +222,20 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
     </div>
     <svg class="pocket" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#a64b31"/><stop offset="1" stop-color="#b5573b"/></linearGradient>
-        <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stop-color="#9e472f"/><stop offset="1" stop-color="#ad5237"/></linearGradient>
-        <linearGradient id="gB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#bd5d40"/><stop offset="1" stop-color="#c4674a"/></linearGradient>
-        <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="-.6" stdDeviation=".7" flood-color="#5a1e0e" flood-opacity=".45"/></filter>
+        <pattern id="gL" patternUnits="userSpaceOnUse" width="142" height="100"><image href="img/env-left.jpg" width="142" height="100" preserveAspectRatio="none"/></pattern>
+        <pattern id="gR" patternUnits="userSpaceOnUse" width="142" height="100"><image href="img/env-right.jpg" width="142" height="100" preserveAspectRatio="none"/></pattern>
+        <pattern id="gB" patternUnits="userSpaceOnUse" width="142" height="100"><image href="img/env-bottom.jpg" width="142" height="100" preserveAspectRatio="none"/></pattern>
+        <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="-.5" stdDeviation=".7" flood-color="#8a3a20" flood-opacity=".3"/></filter>
+        <filter id="soft"><feGaussianBlur stdDeviation=".35"/></filter>
       </defs>
       <path d="M0 0 L69 53 Q71 55 69 57 L0 100Z" fill="url(#gL)"/>
       <path d="M142 0 L73 53 Q71 55 73 57 L142 100Z" fill="url(#gR)" filter="url(#sh)"/>
       <path d="M0 100 L67 47 Q71 44 75 47 L142 100Z" fill="url(#gB)" filter="url(#sh)"/>
-      <path d="M0 100 L67 47 Q71 44 75 47 L142 100" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width=".4"/>
+      <g fill="none" stroke="#a5482c" stroke-opacity=".35" stroke-width=".7" filter="url(#soft)">
+        <path d="M142 0 L73 53 Q71 55 73 57 L142 100"/>
+        <path d="M0 100 L67 47 Q71 44 75 47 L142 100"/>
+        <path d="M.5 .5 H141.5 V99.5 H.5Z" stroke-opacity=".25"/>
+      </g>
     </svg>
     <div class="pgrain"></div>
     <div class="flapshade"></div>
@@ -280,62 +255,8 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
   let state = 'closed', timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
-  document.querySelectorAll('img[data-img]').forEach(i => { i.src = i.dataset.img + '.webp'; });
-  /* ---- RSVP: sent to the Google Form ---- */
-  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeraq86mGxyHndSwsF-EmER-wS2Qs6Aeuseqb8eDyCpFTSl0Q/formResponse';
-  const ENTRY = { nome:'entry.393009007', ci:'entry.1047334506', quanti:'entry.1375443446', acc:'entry.87958821', cibo:'entry.186465026', pref:'entry.1234780897', bimbi:'entry.1024584427', msg:'entry.25588132' };
-  const rsvp = document.getElementById('rsvp'), thanks = document.getElementById('thanks'), err = document.getElementById('rsvpErr'), btn = document.getElementById('rsvpBtn');
-  const yes = rsvp.querySelector('.yes'), acc = rsvp.querySelector('.acc');
-  const sync = () => {
-    const ci = rsvp.querySelector('input[name=ci]:checked');
-    yes.hidden = !(ci && ci.value.startsWith('Sì'));
-    acc.hidden = rsvp.quanti.value === '1';
-    const altro = rsvp.querySelector('input[name=pref][value=Altro]');
-    rsvp.prefaltro.hidden = !altro.checked;
-  };
-  rsvp.addEventListener('change', sync);
-  rsvp.addEventListener('submit', async e => {
-    e.preventDefault(); err.textContent = '';
-    const nome = rsvp.nome.value.trim(), ci = rsvp.querySelector('input[name=ci]:checked');
-    if (!nome){ err.textContent = 'Scrivi il tuo nome e cognome.'; rsvp.nome.focus(); return; }
-    if (!ci){ err.textContent = 'Dicci se ci sarai.'; return; }
-    const coming = ci.value.startsWith('Sì');
-    const body = new URLSearchParams();
-    body.append(ENTRY.nome, nome); body.append(ENTRY.ci, ci.value);
-    if (coming){
-      body.append(ENTRY.quanti, rsvp.quanti.value);
-      if (rsvp.quanti.value !== '1') body.append(ENTRY.acc, rsvp.acc.value.trim());
-      body.append(ENTRY.bimbi, rsvp.bimbi.value);
-      const prefs = [...rsvp.querySelectorAll('input[name=pref]:checked')].map(i => i.value === 'Altro' ? ('Altro: ' + rsvp.prefaltro.value.trim()) : i.value);
-      body.append(ENTRY.pref, prefs.join(', '));
-      body.append(ENTRY.cibo, rsvp.cibo.value.trim());
-    }
-    body.append(ENTRY.msg, rsvp.msg.value.trim());
-    btn.disabled = true; btn.textContent = 'Invio in corso…';
-    try{
-      await fetch(FORM, { method:'POST', mode:'no-cors', body });
-      document.getElementById('thanksBig').textContent = coming ? 'Grazie!' : 'Ci mancherai';
-      document.getElementById('thanksTxt').textContent = coming
-        ? 'Abbiamo ricevuto la tua risposta. Non vediamo l\'ora di festeggiare con te!'
-        : 'Abbiamo ricevuto la tua risposta. Grazie di avercelo fatto sapere.';
-      rsvp.hidden = true; thanks.hidden = false;
-    }catch(_){
-      err.textContent = 'Non siamo riusciti a inviare la risposta. Controlla la connessione e riprova.';
-    }
-    btn.disabled = false; btn.textContent = 'Invia la risposta';
-  });
-  document.getElementById('rsvpAgain').addEventListener('click', () => { thanks.hidden = true; rsvp.hidden = false; });
-  document.getElementById('toRsvp').addEventListener('click', e => {
-    e.preventDefault(); scroll.scrollTo({ top: rsvp.offsetTop - 16, left: 0, behavior: reduce ? 'auto' : 'smooth' });
-  });
+  document.querySelectorAll('img[data-img]').forEach(i => { i.src = 'img/' + i.dataset.img + '.webp'; });
 
-  /* ---- copy buttons ---- */
-  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-    const t = document.getElementById(b.dataset.copy).textContent.trim(), label = b.textContent;
-    try{ await navigator.clipboard.writeText(t); b.textContent = 'Copiato'; }
-    catch(_){ const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selezionato: copialo'; }
-    setTimeout(() => { b.textContent = label; }, 1800);
-  }));
 
   const sealSVG = () =>
     '<svg viewBox="-50 -50 100 100" aria-hidden="true"><defs>' +
@@ -392,6 +313,12 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
     state = 'closing';
   }
   addEventListener('resize', () => { if (env.classList.contains('read')) { env.classList.add('instant'); layoutRead(); requestAnimationFrame(() => env.classList.remove('instant')); } });
+  if (location.hash === '#aperto'){
+    [table, env, letter].forEach(el => el.classList.add('instant'));
+    seal.classList.add('cracked'); env.classList.add('open'); flap.classList.add('behind'); table.classList.add('opening');
+    state = 'open'; read();
+    setTimeout(() => [table, env, letter].forEach(el => el.classList.remove('instant')), 120);
+  }
   seal.addEventListener('click', open);
   env.addEventListener('click', e => { if (!seal.contains(e.target)) open(); });
   document.getElementById('replay').addEventListener('click', reset);
