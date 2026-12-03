@@ -68,7 +68,7 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .scroll{ position:absolute; inset:0; overflow:hidden; text-align:center; padding:18px 16px var(--tail,60px);
   scrollbar-width:none; overscroll-behavior:contain; }
 .scroll::-webkit-scrollbar{ display:none; }
-.env.read .scroll{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.env.read .scroll{ overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; }
 .env{ transition:transform 1.5s var(--ease-io); }
 .env.read .pocket, .env.read .pgrain, .env.read .flapshade{ pointer-events:none; }
 .paint{ width:100%; mix-blend-mode:multiply; }
@@ -92,6 +92,31 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
   box-shadow:0 0 0 1px var(--ink), 0 0 0 4px var(--paper), 0 0 0 5px rgba(168,128,58,.7); }
 .cta.alt{ background:transparent; color:var(--ink); box-shadow:0 0 0 1px var(--gold); }
 .soon{ font-style:italic; font-size:16px; color:#7a5a52; margin:12px 0 0; }
+.rsvp{ text-align:left; margin:22px auto 0; max-width:24em; padding:20px 18px 22px; border:1px solid rgba(168,128,58,.45); }
+.rsvp h3, .thanks .big{ font-family:var(--script); font-weight:400; font-size:36px; line-height:1.1; margin:0 0 10px; text-align:center; }
+.fld{ display:block; border:0; padding:0; margin:0 0 16px; }
+.fld > span, .fld legend{ display:block; font-size:16px; font-style:italic; color:#6b4a44; margin-bottom:4px; padding:0; }
+.fld input, .fld textarea, .fld select{ width:100%; font:inherit; font-size:18px; color:var(--ink); background:rgba(255,255,255,.55);
+  border:0; border-bottom:1px solid rgba(91,20,38,.35); border-radius:0; padding:8px 4px; min-height:44px; resize:vertical; }
+.fld input:focus, .fld textarea:focus, .fld select:focus{ outline:none; border-bottom:2px solid var(--gold); background:#fff; }
+.choice{ display:flex; gap:8px; flex-wrap:wrap; }
+.choice label{ flex:1 1 9em; position:relative; }
+.fld .choice input{ position:absolute; left:0; top:0; width:1px; height:1px; min-height:0; padding:0; opacity:0; pointer-events:none; }
+.choice span{ display:flex; align-items:center; justify-content:center; min-height:44px; padding:8px 10px; border:1px solid rgba(91,20,38,.35); font-size:18px; cursor:pointer; text-align:center; }
+.choice input:checked + span{ background:var(--ink); color:#fbeee2; border-color:var(--ink); }
+.choice input:focus-visible + span{ outline:2px solid var(--gold); outline-offset:2px; }
+.rsvp .cta{ display:block; width:100%; border:0; cursor:pointer; font-family:var(--serif); }
+.rsvp .cta[disabled]{ opacity:.6; cursor:wait; }
+.err{ color:#a3233f; font-size:16px; min-height:0; margin:0 0 10px; }
+.err:empty{ display:none; }
+.thanks{ margin:22px auto 0; max-width:24em; padding:22px 18px; border:1px solid rgba(168,128,58,.45); }
+.thanks p{ font-size:19px; margin:0; }
+.gift{ margin:20px auto 0; max-width:22em; padding:16px 18px 18px; border:1px solid rgba(168,128,58,.45); }
+.gl{ font-size:15px; font-style:italic; color:#7a5a52; margin:12px 0 0; }
+.gl:first-child{ margin-top:0; }
+.gv{ font-size:20px; margin:2px 0 0; overflow-wrap:anywhere; }
+.mono{ letter-spacing:.06em; }
+.copy{ margin-top:6px; min-height:40px; padding:6px 14px; font-size:16px; color:var(--ink); border:1px solid var(--gold); }
 .paint.safari{ width:82%; margin:16px auto 0; }
 .views{ display:grid; grid-template-columns:1fr; gap:4px; margin:16px 0 0; }
 .views figure{ margin:0; }
@@ -154,6 +179,7 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
         <div class="links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Casale+Malatesta%2C+Via+Casale+di+Malatesta+21%2C+00049+Velletri+RM" target="_blank" rel="noopener">Come arrivare</a>
           <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Matrimonio+di+Alessio+%26+Erika&amp;dates=20270618/20270619&amp;location=Casale+Malatesta%2C+Via+Casale+di+Malatesta+21%2C+00049+Velletri+RM" target="_blank" rel="noopener">Aggiungi al calendario</a>
+          <a href="#rsvp" id="toRsvp">Conferma la presenza</a>
         </div>
         <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
         <img class="paint noi" data-img="noi" alt="Acquerello di Alessio ed Erika abbracciati, con un arcobaleno alle spalle" loading="lazy">
@@ -166,18 +192,41 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
         <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
         <h2>La festa</h2>
         <p class="txt">Vi aspetta una festa a modo nostro: si brinda spesso, si ride tanto e si balla fino a tardi. Lasciate a casa la timidezza e portate scarpe comode, perché vogliamo che nessuno si risparmi!</p>
-        <div class="cta-wrap">
-          <a class="cta" href="#conferma" data-soon>Conferma la tua presenza</a>
-          <p class="soon" hidden>Il modulo per confermare arriverà a breve.</p>
+        <form class="rsvp" id="rsvp" novalidate>
+          <h3>Conferma la tua presenza</h3>
+          <label class="fld"><span>Nome e cognome</span><input name="nome" autocomplete="name" required></label>
+          <fieldset class="fld"><legend>Ci sarai?</legend>
+            <div class="choice">
+              <label><input type="radio" name="ci" value="Sì, ci sarò!" required><span>Sì, ci sarò!</span></label>
+              <label><input type="radio" name="ci" value="Purtroppo non potrò esserci"><span>Purtroppo no</span></label>
+            </div>
+          </fieldset>
+          <div class="yes" hidden>
+            <label class="fld"><span>Quante persone in tutto, te compreso?</span>
+              <select name="quanti"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <label class="fld acc" hidden><span>Nomi degli accompagnatori</span><textarea name="acc" rows="2"></textarea></label>
+            <label class="fld"><span>Intolleranze, allergie o esigenze alimentari</span><textarea name="cibo" rows="2"></textarea></label>
+          </div>
+          <label class="fld"><span>Un messaggio per gli sposi</span><textarea name="msg" rows="3"></textarea></label>
+          <p class="err" id="rsvpErr" role="alert"></p>
+          <button class="cta" type="submit" id="rsvpBtn">Invia la risposta</button>
+        </form>
+        <div class="thanks" id="thanks" hidden role="status">
+          <p class="big" id="thanksBig">Grazie!</p>
+          <p id="thanksTxt">Abbiamo ricevuto la tua risposta.</p>
+          <button class="again" type="button" id="rsvpAgain">Modifica o invia un'altra risposta</button>
         </div>
 
         <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
         <h2>Il viaggio di nozze</h2>
         <p class="txt">Partiremo alla scoperta dell'Africa e del Madagascar. Se vi fa piacere farci un regalo, potete accompagnarci contribuendo al nostro viaggio.</p>
         <img class="paint safari" data-img="safari" alt="Acquerello buffo: un leone addenta Alessio mentre Erika lo fotografa con la reflex" loading="lazy">
-        <div class="cta-wrap">
-          <a class="cta alt" href="#viaggio" data-soon>Partecipa al viaggio</a>
-          <p class="soon" hidden>I dettagli per contribuire arriveranno a breve.</p>
+        <div class="gift">
+          <p class="gl">Intestato a</p><p class="gv">TO DO</p>
+          <p class="gl">IBAN</p><p class="gv mono" id="iban">TO DO</p>
+          <button class="copy" type="button" data-copy="iban">Copia IBAN</button>
+          <p class="gl">Causale</p><p class="gv" id="causale">Viaggio di nozze Alessio &amp; Erika</p>
+          <button class="copy" type="button" data-copy="causale">Copia causale</button>
         </div>
 
         <p class="foot">Tutti i dettagli seguiranno.</p>
@@ -215,8 +264,55 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
 
   document.querySelectorAll('img[data-img]').forEach(i => { i.src = i.dataset.img + '.webp'; });
-  document.querySelectorAll('[data-soon]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault(); const n = a.nextElementSibling; if (n) n.hidden = false;
+  /* ---- RSVP: sent to the Google Form ---- */
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeraq86mGxyHndSwsF-EmER-wS2Qs6Aeuseqb8eDyCpFTSl0Q/formResponse';
+  const ENTRY = { nome:'entry.393009007', ci:'entry.1047334506', quanti:'entry.1375443446', acc:'entry.87958821', cibo:'entry.186465026', msg:'entry.25588132' };
+  const rsvp = document.getElementById('rsvp'), thanks = document.getElementById('thanks'), err = document.getElementById('rsvpErr'), btn = document.getElementById('rsvpBtn');
+  const yes = rsvp.querySelector('.yes'), acc = rsvp.querySelector('.acc');
+  const sync = () => {
+    const ci = rsvp.querySelector('input[name=ci]:checked');
+    yes.hidden = !(ci && ci.value.startsWith('Sì'));
+    acc.hidden = rsvp.quanti.value === '1';
+  };
+  rsvp.addEventListener('change', sync);
+  rsvp.addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = '';
+    const nome = rsvp.nome.value.trim(), ci = rsvp.querySelector('input[name=ci]:checked');
+    if (!nome){ err.textContent = 'Scrivi il tuo nome e cognome.'; rsvp.nome.focus(); return; }
+    if (!ci){ err.textContent = 'Dicci se ci sarai.'; return; }
+    const coming = ci.value.startsWith('Sì');
+    const body = new URLSearchParams();
+    body.append(ENTRY.nome, nome); body.append(ENTRY.ci, ci.value);
+    if (coming){
+      body.append(ENTRY.quanti, rsvp.quanti.value);
+      if (rsvp.quanti.value !== '1') body.append(ENTRY.acc, rsvp.acc.value.trim());
+      body.append(ENTRY.cibo, rsvp.cibo.value.trim());
+    }
+    body.append(ENTRY.msg, rsvp.msg.value.trim());
+    btn.disabled = true; btn.textContent = 'Invio in corso…';
+    try{
+      await fetch(FORM, { method:'POST', mode:'no-cors', body });
+      document.getElementById('thanksBig').textContent = coming ? 'Grazie!' : 'Ci mancherai';
+      document.getElementById('thanksTxt').textContent = coming
+        ? 'Abbiamo ricevuto la tua risposta. Non vediamo l\'ora di festeggiare con te!'
+        : 'Abbiamo ricevuto la tua risposta. Grazie di avercelo fatto sapere.';
+      rsvp.hidden = true; thanks.hidden = false;
+    }catch(_){
+      err.textContent = 'Non siamo riusciti a inviare la risposta. Controlla la connessione e riprova.';
+    }
+    btn.disabled = false; btn.textContent = 'Invia la risposta';
+  });
+  document.getElementById('rsvpAgain').addEventListener('click', () => { thanks.hidden = true; rsvp.hidden = false; });
+  document.getElementById('toRsvp').addEventListener('click', e => {
+    e.preventDefault(); scroll.scrollTo({ top: rsvp.offsetTop - 16, left: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+
+  /* ---- copy buttons ---- */
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const t = document.getElementById(b.dataset.copy).textContent.trim(), label = b.textContent;
+    try{ await navigator.clipboard.writeText(t); b.textContent = 'Copiato'; }
+    catch(_){ const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selezionato: copialo'; }
+    setTimeout(() => { b.textContent = label; }, 1800);
   }));
 
   const sealSVG = () =>
