@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alessio &amp; Erika · 18 giugno 2027</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Alessio ed Erika si sposano venerdì 18 giugno 2027 al Casale Malatesta. Aprite la busta!">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alessiosam.github.io/alessio-erika/">
+<meta property="og:title" content="Alessio &amp; Erika · 18 giugno 2027">
+<meta property="og:description" content="Siete invitati al nostro matrimonio al Casale Malatesta. Aprite la busta!">
+<meta property="og:image" content="https://alessiosam.github.io/alessio-erika/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ebe1d3">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icona.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal — a real stationery suite, nothing that looks like a web page.
+   IDEA: a bordeaux envelope on a linen table; the flap lifts, the card slides out.
+   PICTURE: watercolours painted from the Casale Malatesta and from Alessio & Erika's own photo.
+   COLOUR and TYPE: bordeaux, ivory cotton paper, old gold; Pinyon Script names, Cormorant Garamond text.
+   LAYOUT: envelope alone on screen; then two printed cards on the table, one under the other. */
+:root{
+  --ink:#5b1426; --gold:#a8803a; --paper:#fffaf3; --linen:#ebe1d3;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --script:"Pinyon Script", "Snell Roundhand", cursive;
+  --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0 0 0 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --weave:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6'><path d='M0 0h6M0 3h6' stroke='%23000' stroke-opacity='.035'/><path d='M0 0v6M3 0v6' stroke='%23fff' stroke-opacity='.25'/></svg>");
+}
+*,*::before,*::after{ box-sizing:border-box; min-width:0; }
+html,body{ height:100%; }
+body{ margin:0; background:var(--linen); color:var(--ink); font-family:var(--serif); overflow:hidden; -webkit-tap-highlight-color:transparent; }
+img{ display:block; }
+button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; padding:0; }
+:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+/* ================= TABLE + ENVELOPE ================= */
+.table{ position:fixed; inset:0; z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  background:var(--grain), radial-gradient(120% 90% at 50% 35%, #f3ebdf 0%, #e4d7c6 70%, #d6c6b2 100%);
+  transition:opacity 1.3s ease; }
+.table.reading .kicker, .table.reading .hint{ opacity:0; }
+.kicker{ margin:0 0 clamp(120px,26vh,220px); font-family:var(--script); font-size:clamp(34px,9vw,46px); color:var(--ink); transition:opacity .8s ease; }
+.hint{ margin:34px 0 0; font-style:italic; font-size:18px; color:#7a5a52; transition:opacity .6s ease; }
+.table.opening .hint, .table.opening .kicker{ opacity:0; }
+
+.env{ position:relative; width:min(92vw,540px); aspect-ratio:1.42; }
+.env::before{ content:""; position:absolute; inset:1% 1% 0; border-radius:3px; z-index:0;
+  box-shadow:0 22px 36px -10px rgba(70,35,25,.45), 0 3px 6px rgba(70,35,25,.22); }
+.back{ position:absolute; inset:.6%; z-index:1; border-radius:2px;
+  background:var(--grain), linear-gradient(180deg,#2c0812,#47101f); }
+.letter{ position:absolute; left:5%; right:5%; top:4%; height:93%; z-index:2;
+  background:var(--grain), var(--paper); border-radius:1px; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(168,128,58,.25) inset, 0 6px 14px rgba(40,10,10,.25);
+  transition:transform 1.6s var(--ease), top 1.5s var(--ease-io), height 1.5s var(--ease-io); }
+.letter::after{ content:""; position:absolute; inset:9px; border:1px solid rgba(168,128,58,.45); pointer-events:none; z-index:1; }
+.env.out .letter{ transform:translateY(-58%); }
+.env.read .letter{ transform:none; box-shadow:0 0 0 1px rgba(168,128,58,.25) inset, 0 10px 30px rgba(40,10,10,.28); }
+.scroll{ position:absolute; inset:0; overflow:hidden; text-align:center; padding:18px 16px var(--tail,60px);
+  scrollbar-width:none; overscroll-behavior:contain; }
+.scroll::-webkit-scrollbar{ display:none; }
+.env.read .scroll{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.env{ transition:transform 1.5s var(--ease-io); }
+.env.read .pocket, .env.read .pgrain, .env.read .flapshade{ pointer-events:none; }
+.paint{ width:100%; mix-blend-mode:multiply; }
+.lead{ font-style:italic; font-size:20px; line-height:1.4; margin:6px auto 0; max-width:15em; }
+.names{ margin:14px 0 12px; font-family:var(--script); font-weight:400; font-size:clamp(50px,14vw,72px); line-height:1; }
+.names em{ display:block; font-style:normal; font-size:.5em; color:var(--gold); margin:-4px 0 -2px; }
+.rule{ width:44px; height:1px; background:var(--gold); margin:0 auto 18px; }
+.date{ font-size:25px; margin:0 0 6px; }
+.place{ font-weight:500; font-size:17px; letter-spacing:.2em; text-transform:uppercase; margin:0; }
+.town{ font-style:italic; font-size:18px; margin:4px 0 0; color:#7a4a44; }
+.count{ font-style:italic; font-size:18px; color:var(--gold); margin:16px 0 0; min-height:1.2em; }
+.links{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px 24px; margin-top:16px; }
+.links a{ font-size:19px; color:var(--ink); text-decoration:none; padding:10px 2px 3px; border-bottom:1px solid var(--gold); }
+.orn{ display:block; width:90px; margin:34px auto 26px; color:var(--gold); }
+.paint.noi{ width:88%; margin:0 auto; }
+.scroll h2{ font-family:var(--script); font-weight:400; font-size:46px; line-height:1; margin:6px 0 10px; }
+.txt{ font-size:19px; line-height:1.5; margin:0 auto; max-width:24em; padding:0 8px; color:#4a2a2a; }
+.addr{ font-style:italic; font-size:17px; color:#7a5a52; margin:10px 0 0; }
+.cta-wrap{ margin:22px 0 0; }
+.cta{ display:inline-block; min-height:44px; padding:12px 26px; background:var(--ink); color:#fbeee2; text-decoration:none; font-size:19px; border-radius:1px;
+  box-shadow:0 0 0 1px var(--ink), 0 0 0 4px var(--paper), 0 0 0 5px rgba(168,128,58,.7); }
+.cta.alt{ background:transparent; color:var(--ink); box-shadow:0 0 0 1px var(--gold); }
+.soon{ font-style:italic; font-size:16px; color:#7a5a52; margin:12px 0 0; }
+.paint.safari{ width:82%; margin:16px auto 0; }
+.views{ display:grid; grid-template-columns:1fr; gap:4px; margin:16px 0 0; }
+.views figure{ margin:0; }
+.views figcaption{ font-style:italic; font-size:17px; color:#6b4a44; margin-top:-2px; }
+.foot{ font-style:italic; font-size:18px; color:#7a5a52; margin:30px 0 0; }
+.again{ display:block; margin:4px auto 0; font-size:16px; color:var(--ink); text-decoration:underline; text-underline-offset:4px; padding:12px; }
+.cue{ position:absolute; left:0; right:0; top:calc(10px + env(safe-area-inset-top,0px)); margin:0; text-align:center; z-index:20;
+  font-style:italic; font-size:16px; color:#7a5a52; opacity:0; transition:opacity .8s ease; pointer-events:none; }
+.table.reading .cue{ opacity:0; }
+.pocket{ position:absolute; inset:0; z-index:3; width:100%; height:100%; overflow:visible; }
+.pgrain{ position:absolute; inset:0; z-index:3; pointer-events:none; background:var(--grain);
+  clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%); }
+
+.flap{ position:absolute; left:0; right:0; top:0; height:57%; z-index:4; transform-origin:50% 0;
+  transform:perspective(1100px) rotateX(0deg); transform-style:preserve-3d; transition:transform 1.3s var(--ease-io); }
+.flap.behind{ z-index:1; }
+.env.open .flap{ transform:perspective(1100px) rotateX(180deg); }
+.flap i{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  clip-path:polygon(0 0,100% 0,100% 2%,55% 95%,50% 100%,45% 95%,0 2%); }
+.flap .fo{ background:var(--grain), linear-gradient(180deg,#5d1628 0%,#541324 70%,#4a0f1f 100%); }
+.flap .fo::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.12)); }
+.flap .fi{ transform:rotateX(180deg); background:var(--grain), linear-gradient(0deg,#f2e7d6,#e8dac6); }
+.flapshade{ position:absolute; left:0; right:0; top:0; height:60%; z-index:3; pointer-events:none;
+  background:linear-gradient(180deg, rgba(20,0,5,.28), transparent 70%);
+  clip-path:polygon(0 0,100% 0,100% 6%,50% 100%,0 6%); transition:opacity .6s ease; }
+.env.open .flapshade{ opacity:0; }
+
+.seal{ position:absolute; left:50%; top:57%; width:24%; aspect-ratio:1; z-index:6; transform:translate(-50%,-50%);
+  filter:drop-shadow(0 4px 5px rgba(30,0,5,.45)); transition:opacity .7s ease .25s; }
+.seal .half{ position:absolute; inset:0; transition:transform .9s cubic-bezier(.2,.75,.25,1); }
+.seal svg{ width:100%; height:100%; display:block; overflow:visible; }
+.seal .hl{ clip-path:polygon(0 0,52% 0,46% 22%,54% 44%,47% 70%,53% 100%,0 100%); }
+.seal .hr{ clip-path:polygon(52% 0,100% 0,100% 100%,53% 100%,47% 70%,54% 44%,46% 22%); }
+.seal.cracked{ opacity:0; pointer-events:none; }
+.seal.cracked .hl{ transform:translate(-14%,10%) rotate(-10deg); }
+.seal.cracked .hr{ transform:translate(14%,12%) rotate(9deg); }
+.instant, .instant *{ transition:none !important; }
+
+@media (prefers-reduced-motion: reduce){
+  .letter, .env, .flap, .seal, .seal .half{ transition:none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="table" id="table">
+  <p class="kicker">Un invito per voi</p>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="letter" id="letter">
+      <div class="scroll" id="scroll">
+        <img class="paint" data-img="villa" alt="Acquerello della villa del Casale Malatesta">
+        <p class="lead">Siamo felici di invitarvi al nostro matrimonio</p>
+        <h1 class="names">Alessio<em>&amp;</em>Erika</h1>
+        <div class="rule"></div>
+        <p class="date">Venerdì 18 giugno 2027</p>
+        <p class="place">Casale Malatesta</p>
+        <p class="town">Velletri, Castelli Romani</p>
+        <p class="count" id="count"></p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Casale+Malatesta%2C+Via+Casale+di+Malatesta+21%2C+00049+Velletri+RM" target="_blank" rel="noopener">Come arrivare</a>
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Matrimonio+di+Alessio+%26+Erika&amp;dates=20270618/20270619&amp;location=Casale+Malatesta%2C+Via+Casale+di+Malatesta+21%2C+00049+Velletri+RM" target="_blank" rel="noopener">Aggiungi al calendario</a>
+        </div>
+        <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+        <img class="paint noi" data-img="noi" alt="Acquerello di Alessio ed Erika abbracciati, con un arcobaleno alle spalle" loading="lazy">
+        <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+        <h2>Il luogo</h2>
+        <p class="txt">Un'antica dimora nella campagna dei Castelli Romani, tra uliveti, vigneti e un lungo viale alberato. Le prime tracce risalgono al Trecento, e la torre è ancora integra.</p>
+        <p class="addr">Via Casale di Malatesta 21, 00049 Velletri (Roma)</p>
+        <img class="paint" data-img="tenuta" alt="Acquerello del viale bianco che porta alla villa" loading="lazy">
+
+        <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+        <h2>La festa</h2>
+        <p class="txt">Vi aspetta una festa a modo nostro: si brinda spesso, si ride tanto e si balla fino a tardi. Lasciate a casa la timidezza e portate scarpe comode, perché vogliamo che nessuno si risparmi!</p>
+        <div class="cta-wrap">
+          <a class="cta" href="#conferma" data-soon>Conferma la tua presenza</a>
+          <p class="soon" hidden>Il modulo per confermare arriverà a breve.</p>
+        </div>
+
+        <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+        <h2>Il viaggio di nozze</h2>
+        <p class="txt">Partiremo alla scoperta dell'Africa e del Madagascar. Se vi fa piacere farci un regalo, potete accompagnarci contribuendo al nostro viaggio.</p>
+        <img class="paint safari" data-img="safari" alt="Acquerello buffo: un leone addenta Alessio mentre Erika lo fotografa con la reflex" loading="lazy">
+        <div class="cta-wrap">
+          <a class="cta alt" href="#viaggio" data-soon>Partecipa al viaggio</a>
+          <p class="soon" hidden>I dettagli per contribuire arriveranno a breve.</p>
+        </div>
+
+        <p class="foot">Tutti i dettagli seguiranno.</p>
+        <button class="again" id="replay">Rimetti nella busta</button>
+      </div>
+    </div>
+    <svg class="pocket" viewBox="0 0 142 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gL" x1="0" x2="1"><stop offset="0" stop-color="#4f1121"/><stop offset="1" stop-color="#5a1527"/></linearGradient>
+        <linearGradient id="gR" x1="1" x2="0"><stop offset="0" stop-color="#4a0f1f"/><stop offset="1" stop-color="#561425"/></linearGradient>
+        <linearGradient id="gB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5e1729"/><stop offset="1" stop-color="#651a2d"/></linearGradient>
+        <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="-.6" stdDeviation=".7" flood-color="#14000a" flood-opacity=".45"/></filter>
+      </defs>
+      <path d="M0 0 L69 53 Q71 55 69 57 L0 100Z" fill="url(#gL)"/>
+      <path d="M142 0 L73 53 Q71 55 73 57 L142 100Z" fill="url(#gR)" filter="url(#sh)"/>
+      <path d="M0 100 L67 47 Q71 44 75 47 L142 100Z" fill="url(#gB)" filter="url(#sh)"/>
+      <path d="M0 100 L67 47 Q71 44 75 47 L142 100" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width=".4"/>
+    </svg>
+    <div class="pgrain"></div>
+    <div class="flapshade"></div>
+    <div class="flap" id="flap"><i class="fo"></i><i class="fi"></i></div>
+    <button class="seal" id="seal" aria-label="Apri l'invito"></button>
+  </div>
+  <p class="hint">Tocca il sigillo per aprire</p>
+</div>
+
+
+
+<script>
+{
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const table = document.getElementById('table'), env = document.getElementById('env'), flap = document.getElementById('flap'),
+        seal = document.getElementById('seal');
+  let state = 'closed', timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  document.querySelectorAll('img[data-img]').forEach(i => { i.src = i.dataset.img + '.webp'; });
+  document.querySelectorAll('[data-soon]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); const n = a.nextElementSibling; if (n) n.hidden = false;
+  }));
+
+  const sealSVG = () =>
+    '<svg viewBox="-50 -50 100 100" aria-hidden="true"><defs>' +
+    '<radialGradient id="sg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#f0d08c"/><stop offset=".6" stop-color="#c39a4e"/><stop offset="1" stop-color="#8a6526"/></radialGradient>' +
+    '<radialGradient id="sg2" cx=".62" cy=".7" r=".9"><stop offset="0" stop-color="#e6c37c"/><stop offset="1" stop-color="#9c7531"/></radialGradient>' +
+    '<filter id="wn"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>' +
+    '<path d="M2 -47 C20 -50 33 -40 42 -27 C50 -14 49 3 46 15 C42 30 30 45 10 48 C-8 51 -26 45 -38 33 C-49 21 -50 3 -47 -12 C-43 -30 -22 -45 2 -47Z" fill="url(#sg)"/>' +
+    '<path d="M2 -47 C20 -50 33 -40 42 -27 C50 -14 49 3 46 15 C42 30 30 45 10 48 C-8 51 -26 45 -38 33 C-49 21 -50 3 -47 -12 C-43 -30 -22 -45 2 -47Z" fill="#000" filter="url(#wn)"/>' +
+    '<circle r="34" fill="url(#sg2)"/>' +
+    '<circle r="34" fill="none" stroke="#5b3b0e" stroke-opacity=".35" stroke-width="1.4"/>' +
+    '<circle r="29" fill="none" stroke="#4d0e20" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="1.2 2.6" stroke-linecap="round"/>' +
+    '<path d="M-38 -12 A40 40 0 0 1 -12 -38" fill="none" stroke="#fff6d8" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>' +
+    '<text y="8" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="27" transform="translate(.7 .9)" fill="#000" fill-opacity=".28">A&amp;E</text>' +
+    '<text y="8" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="27" fill="#4d0e20">A&amp;E</text></svg>';
+  seal.innerHTML = '<span class="half hl">' + sealSVG() + '</span><span class="half hr">' + sealSVG().replace(/id="(sg2?|wn)"/g, 'id="$1b"').replace(/url\(#(sg2?|wn)\)/g, 'url(#$1b)') + '</span>';
+
+  const letter = document.getElementById('letter'), scroll = document.getElementById('scroll');
+  const MARGIN = 14;
+  function layoutRead(){
+    const H = window.innerHeight;
+    env.style.transform = 'none';
+    const r = env.getBoundingClientRect();
+    const targetTop = H - r.height * 0.6;            /* envelope rests low, its pocket still visible */
+    env.style.transform = 'translateY(' + (targetTop - r.top) + 'px)';
+    const safe = parseFloat(getComputedStyle(table).paddingTop) || 0;
+    const top = (safe + MARGIN) - targetTop;          /* letter top, relative to the envelope */
+    letter.style.top = top + 'px';
+    letter.style.height = (r.height * 0.97 - top) + 'px';
+    scroll.style.setProperty('--tail', Math.round(r.height * 0.62 + 30) + 'px');
+  }
+  function read(){
+    table.classList.add('reading'); env.classList.add('read'); env.classList.remove('out');
+    layoutRead();
+  }
+  function open(){
+    if (state !== 'closed') return;
+    state = 'opening'; table.classList.add('opening');
+    seal.classList.add('cracked');
+    if (reduce){ env.classList.add('open'); flap.classList.add('behind'); read(); state = 'open'; return; }
+    later(() => env.classList.add('open'), 500);
+    later(() => flap.classList.add('behind'), 1150);
+    later(() => env.classList.add('out'), 1700);
+    later(read, 3300);
+    later(() => { state = 'open'; }, 4800);
+  }
+  function reset(){
+    timers.forEach(clearTimeout); timers = [];
+    scroll.scrollTop = 0;
+    env.classList.remove('read'); table.classList.remove('reading');
+    env.style.transform = ''; letter.style.top = ''; letter.style.height = '';
+    later(() => { env.classList.remove('open'); }, 1500);
+    later(() => { flap.classList.remove('behind'); }, 2100);
+    later(() => { seal.classList.remove('cracked'); table.classList.remove('opening'); state = 'closed'; }, 2900);
+    state = 'closing';
+  }
+  addEventListener('resize', () => { if (env.classList.contains('read')) { env.classList.add('instant'); layoutRead(); requestAnimationFrame(() => env.classList.remove('instant')); } });
+  seal.addEventListener('click', open);
+  env.addEventListener('click', e => { if (!seal.contains(e.target)) open(); });
+  document.getElementById('replay').addEventListener('click', reset);
+
+  const el = document.getElementById('count');
+  const days = Math.ceil((new Date(2027, 5, 18) - new Date()) / 86400000);
+  if (days > 1) el.textContent = 'Mancano ' + days + ' giorni';
+  else if (days === 1) el.textContent = 'Manca un giorno';
+  else if (days === 0) el.textContent = 'È oggi!';
+}
+</script>
+</body>
+</html>
