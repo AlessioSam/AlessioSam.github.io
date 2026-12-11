@@ -151,6 +151,24 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
 .links a{ font-size:19px; color:var(--ink); text-decoration:none; padding:10px 2px 3px; border-bottom:1px solid var(--gold); }
 .orn{ display:block; width:90px; margin:34px auto 26px; color:var(--sage); }
 .paint.noi{ width:88%; margin:0 auto; }
+/* carosello foto nostre */
+.car{ position:relative; width:100%; margin:4px 0 0; }
+.track{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+.track::-webkit-scrollbar{ display:none; }
+.sl{ flex:0 0 100%; scroll-snap-align:center; margin:0; display:flex; flex-direction:column; align-items:center; }
+.sl .ph{ position:relative; width:100%; height:min(118vw, 430px); display:flex; align-items:center; justify-content:center; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.sl .ph img{ max-width:100%; max-height:100%; width:auto; height:auto; display:block; }
+.sl .ph .paint{ width:auto; max-width:88%; max-height:100%; mix-blend-mode:multiply; cursor:default; }
+.sl .ph .b{ position:absolute; inset:0; margin:auto; opacity:0; transition:opacity .45s ease; pointer-events:none; }
+.sl.egg.fun .ph .b{ opacity:1; }
+@media (hover:hover){ .sl.egg .ph:hover .b{ opacity:1; } }
+.sl figcaption{ font-family:var(--serif); font-style:italic; font-size:15px; color:var(--ink-soft, #7a5a4a); margin-top:4px; min-height:1.3em; }
+.nav{ position:absolute; top:calc(min(118vw, 430px) / 2 - 18px); width:36px; height:36px; border-radius:50%; border:1px solid rgba(169,74,51,.35); background:rgba(255,250,243,.85); color:#a94a33; font-size:24px; line-height:30px; cursor:pointer; padding:0; }
+.nav.prev{ left:-4px; } .nav.next{ right:-4px; }
+.nav:disabled{ opacity:0; pointer-events:none; }
+.cnt{ text-align:center; font-family:var(--serif); font-size:13px; letter-spacing:.06em; color:#9a7b6a; margin:2px 0 0; }
+.cnt .egghint{ font-style:italic; letter-spacing:0; }
+
 .scroll h2{ font-family:var(--script); font-weight:400; font-size:46px; line-height:1; margin:6px 0 10px; }
 .txt{ font-size:19px; line-height:1.5; margin:0 auto; max-width:24em; padding:0 8px; color:#4a2a2a; }
 .addr{ font-style:italic; font-size:17px; color:#7a5a52; margin:10px 0 0; }
@@ -360,16 +378,20 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
         <p class="place">Casale Malatesta</p>
         <p class="town">Velletri, Castelli Romani</p>
         <p class="count" id="count"></p>
-        <div class="links">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Casale+Malatesta%2C+Via+Casale+di+Malatesta+21%2C+00049+Velletri+RM" target="_blank" rel="noopener">Come arrivare</a>
-        </div>
         <p class="more" id="more" aria-hidden="true">scorrete per scoprire il resto<svg viewBox="0 0 20 12"><path d="M2 2l8 8 8-8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></p>
         <svg class="orn" id="orn1" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
-        <img class="paint noi" data-img="noi" alt="Acquerello di Alessio ed Erika abbracciati, con un arcobaleno alle spalle" loading="lazy">
+        <div class="car" id="car">
+          <div class="track" id="track"><figure class="sl"><div class="ph"><img class="paint" src="img/noi.webp" alt="Acquerello di Alessio ed Erika abbracciati, con un arcobaleno alle spalle"></div><figcaption>Noi</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-01.webp" alt="Alessio ed Erika: Il nostro inizio" loading="lazy" width="667" height="1000"><img class="b" src="img/noi-01b.webp" alt="Versione buffa: Il nostro inizio" loading="lazy"></div><figcaption>Il nostro inizio</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-02.webp" alt="Alessio ed Erika: Taormina" loading="lazy" width="1000" height="667"><img class="b" src="img/noi-02b.webp" alt="Versione buffa: Taormina" loading="lazy"></div><figcaption>Taormina</figcaption></figure><figure class="sl"><div class="ph"><img class="a" src="img/noi-03.webp" alt="Alessio ed Erika: Sardegna" loading="lazy" width="667" height="1000"></div><figcaption>Sardegna</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-04.webp" alt="Alessio ed Erika: Allo Stadio Olimpico" loading="lazy" width="749" height="1000"><img class="b" src="img/noi-04b.webp" alt="Versione buffa: Allo Stadio Olimpico" loading="lazy"></div><figcaption>Allo Stadio Olimpico</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-05.webp" alt="Alessio ed Erika: Santorini" loading="lazy" width="1000" height="667"><img class="b" src="img/noi-05b.webp" alt="Versione buffa: Santorini" loading="lazy"></div><figcaption>Santorini</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-06.webp" alt="Alessio ed Erika: Naxos" loading="lazy" width="667" height="1000"><img class="b" src="img/noi-06b.webp" alt="Versione buffa: Naxos" loading="lazy"></div><figcaption>Naxos</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-07.webp" alt="Alessio ed Erika: In quad sulle Cicladi" loading="lazy" width="1000" height="667"><img class="b" src="img/noi-07b.webp" alt="Versione buffa: In quad sulle Cicladi" loading="lazy"></div><figcaption>In quad sulle Cicladi</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-08.webp" alt="Alessio ed Erika: Atene" loading="lazy" width="1000" height="667"><img class="b" src="img/noi-08b.webp" alt="Versione buffa: Atene" loading="lazy"></div><figcaption>Atene</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-09.webp" alt="Alessio ed Erika: Tra i prati pontini" loading="lazy" width="750" height="1000"><img class="b" src="img/noi-09b.webp" alt="Versione buffa: Tra i prati pontini" loading="lazy"></div><figcaption>Tra i prati pontini</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-10.webp" alt="Alessio ed Erika: Parigi" loading="lazy" width="749" height="1000"><img class="b" src="img/noi-10b.webp" alt="Versione buffa: Parigi" loading="lazy"></div><figcaption>Parigi</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-11.webp" alt="Alessio ed Erika: Siviglia" loading="lazy" width="667" height="1000"><img class="b" src="img/noi-11b.webp" alt="Versione buffa: Siviglia" loading="lazy"></div><figcaption>Siviglia</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-12.webp" alt="Alessio ed Erika: Kyoto" loading="lazy" width="1000" height="667"><img class="b" src="img/noi-12b.webp" alt="Versione buffa: Kyoto" loading="lazy"></div><figcaption>Kyoto</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-13.webp" alt="Alessio ed Erika: La nostra prima casa" loading="lazy" width="749" height="1000"><img class="b" src="img/noi-13b.webp" alt="Versione buffa: La nostra prima casa" loading="lazy"></div><figcaption>La nostra prima casa</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-14.webp" alt="Alessio ed Erika: Putrajaya, Malesia" loading="lazy" width="750" height="1000"><img class="b" src="img/noi-14b.webp" alt="Versione buffa: Putrajaya, Malesia" loading="lazy"></div><figcaption>Putrajaya, Malesia</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-15.webp" alt="Alessio ed Erika: Lofoten: il sì!" loading="lazy" width="562" height="1000"><img class="b" src="img/noi-15b.webp" alt="Versione buffa: Lofoten: il sì!" loading="lazy"></div><figcaption>Lofoten: il sì!</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-16.webp" alt="Alessio ed Erika: Lofoten" loading="lazy" width="750" height="1000"><img class="b" src="img/noi-16b.webp" alt="Versione buffa: Lofoten" loading="lazy"></div><figcaption>Lofoten</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-17.webp" alt="Alessio ed Erika: Batu Caves, Malesia" loading="lazy" width="750" height="1000"><img class="b" src="img/noi-17b.webp" alt="Versione buffa: Batu Caves, Malesia" loading="lazy"></div><figcaption>Batu Caves, Malesia</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-18.webp" alt="Alessio ed Erika: Las Vegas" loading="lazy" width="751" height="1000"><img class="b" src="img/noi-18b.webp" alt="Versione buffa: Las Vegas" loading="lazy"></div><figcaption>Las Vegas</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-19.webp" alt="Alessio ed Erika: Zion, Utah" loading="lazy" width="1000" height="750"><img class="b" src="img/noi-19b.webp" alt="Versione buffa: Zion, Utah" loading="lazy"></div><figcaption>Zion, Utah</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-20.webp" alt="Alessio ed Erika: San Francisco" loading="lazy" width="1000" height="750"><img class="b" src="img/noi-20b.webp" alt="Versione buffa: San Francisco" loading="lazy"></div><figcaption>San Francisco</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-21.webp" alt="Alessio ed Erika: Zhangjiajie, Cina" loading="lazy" width="1000" height="758"><img class="b" src="img/noi-21b.webp" alt="Versione buffa: Zhangjiajie, Cina" loading="lazy"></div><figcaption>Zhangjiajie, Cina</figcaption></figure><figure class="sl egg"><div class="ph"><img class="a" src="img/noi-22.webp" alt="Alessio ed Erika: Tianmen, Cina" loading="lazy" width="750" height="1000"><img class="b" src="img/noi-22b.webp" alt="Versione buffa: Tianmen, Cina" loading="lazy"></div><figcaption>Tianmen, Cina</figcaption></figure></div>
+          <button class="nav prev" id="prev" aria-label="Foto precedente">&#8249;</button><button class="nav next" id="next" aria-label="Foto successiva">&#8250;</button>
+          <p class="cnt"><span id="ci">1</span> / 23 · <em class="egghint">toccate una foto… sorpresa!</em></p>
+        </div>
         <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
         <h2>Il luogo</h2>
         <p class="txt">Un casale del 1300, tra le vigne e gli uliveti dei Castelli Romani. Sette secoli di storia che, per un giorno, saranno tutti per noi.</p>
         <p class="addr">Via Casale di Malatesta 21, 00049 Velletri (Roma)</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Casale+Malatesta%2C+Via+Casale+di+Malatesta+21%2C+00049+Velletri+RM" target="_blank" rel="noopener">Come arrivare</a>
+        </div>
         <img class="paint" data-img="casale" alt="Acquerello del Casale Malatesta visto dall'alto, tra le vigne" loading="lazy">
 
         <svg class="orn" viewBox="0 0 90 12" aria-hidden="true"><path d="M0 6h36M54 6h36" stroke="currentColor" stroke-width=".8"/><path d="M45 1l5 5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
@@ -598,6 +620,24 @@ button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; 
       }
       requestAnimationFrame(frame);
     };
+  })();
+
+  /* carosello: frecce, contatore, easter egg al tocco */
+  (function(){
+    const tr = document.getElementById('track'); if (!tr) return;
+    const sl = [...tr.children], ci = document.getElementById('ci'), pv = document.getElementById('prev'), nx = document.getElementById('next');
+    const cur = () => Math.round(tr.scrollLeft / tr.clientWidth);
+    const upd = () => { const i = cur(); ci.textContent = i + 1; pv.disabled = i === 0; nx.disabled = i === sl.length - 1; sl.forEach((s, j) => { if (j !== i) s.classList.remove('fun'); }); };
+    tr.addEventListener('scroll', () => requestAnimationFrame(upd), {passive:true});
+    pv.addEventListener('click', () => tr.scrollTo({left:(cur()-1)*tr.clientWidth, behavior:'smooth'}));
+    nx.addEventListener('click', () => tr.scrollTo({left:(cur()+1)*tr.clientWidth, behavior:'smooth'}));
+    sl.forEach(s => { if (s.classList.contains('egg')) s.querySelector('.ph').addEventListener('click', () => s.classList.toggle('fun')); });
+    const toStart = () => { tr.style.scrollSnapType = 'none'; tr.scrollLeft = 0; sl.forEach(s => s.classList.remove('fun')); requestAnimationFrame(() => { tr.style.scrollSnapType = ''; upd(); }); };
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.addEventListener('pageshow', toStart);
+    window.addEventListener('load', toStart);
+    document.getElementById('seal') && document.getElementById('seal').addEventListener('click', toStart);
+    window.addEventListener('resize', upd); toStart();
   })();
 </script>
 </body>
